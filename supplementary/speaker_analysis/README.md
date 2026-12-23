@@ -20,7 +20,7 @@
 
 ![変更先の方言小区画の最大話者占有率と，MCD 差（左）・変更先話者への類似度の増分（中央）・原音声との類似度の低下量（右）の散布図](speaker_share_3panel_2col.png)
 
-各点は変更先の 1 方言小区画（118 区画）です．横軸は変更先の方言小区画の最大話者占有率，縦軸は左から MCD 差，変更先の学習話者への類似度の増分，原音声との話者類似度の低下量です．各パネルの上に Spearman の ρ と 95% 区間を示します（左 +0.42，中央 +0.50，右 +0.03）．探索的な相関の分析であり，話者の偏りが合成性能に悪影響を与えることを示したものではありません．
+各点は変更先の 1 方言小区画（118 区画）です．横軸は変更先の方言小区画の最大話者占有率，縦軸は左から MCD 差，変更先の学習話者への類似度の増分，原音声との話者類似度の低下量です．各パネルの上に Spearman の ρ と 95% 区間を示します（値は下の「3 パネルの図の内容」）．探索的な相関の分析であり，話者の偏りが合成性能に悪影響を与えることを示したものではありません．
 
 [PDF](speaker_share_3panel_2col.pdf) ・ 集計 CSV：[by_target_subzone.csv](by_target_subzone.csv)，[correlations_speaker_bias.csv](correlations_speaker_bias.csv)，[correlations_speaker_similarity.csv](correlations_speaker_similarity.csv)
 
@@ -28,7 +28,7 @@
 
 | ファイル | 内容 |
 |---|---|
-| `speaker_share_3panel_2col.pdf`・`.png` | 3 パネルの散布図（170 × 46 mm）．各点は変更先の 1 方言小区画です．各パネルの上に ρ と 95% 区間を書いています．パネルの内容は次の節を参照してください． |
+| `speaker_share_3panel_2col.pdf`・`.png` | 上の 3 パネルの散布図（170 × 46 mm） |
 | `by_target_subzone.csv` | 変更先の方言小区画（118）ごとの値．学習音声時間，最大話者占有率，有効話者数，各指標です． |
 | `by_target_zone.csv` | 変更先の方言大区画ごとの値 |
 | `correlations_speaker_bias.csv` | 最大話者占有率と，MCD 差・識別の変化・類似度の増分の順位相関．発話単位と区画単位の両方を載せています．学習音声時間などを除いた偏順位相関も含みます． |
