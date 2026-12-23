@@ -7,8 +7,8 @@
 - **系**：3 つの系を比べます．
   - 原音声：ラジオ放送から切り出した音声です．
   - ベース：追加学習前の公式の sarashina2.2-TTS です．方言ラベルは入力しません．
-  - 提案：方言小区画（148）に対応する方言トークンを追加し，LoRA で言語モデル部分を学習したモデルです．Dev の損失が最小になった 135,843 step（3 エポック目の終わり）を使い，正しい方言ラベルを入力します．
-- **参照音声**：ベース・提案のどちらも，言語モデルには参照音声・テキスト対を入力しません．音響生成部には，合成対象と同じ話者の Train の発話を参照音声として与えます．
+  - 代表：方言小区画（148）に対応する方言トークンを追加し，LoRA で言語モデル部分を学習したモデルのうち，Dev の損失が最小になった 135,843 step（3 エポック目の終わり）のモデルです．正しい方言ラベルを入力します．
+- **参照音声**：ベース・代表のどちらも，言語モデルには参照音声・テキスト対を入力しません．音響生成部には，合成対象と同じ話者の Train の発話を参照音声として与えます．
 - **評価データ**：Test のうち，協力者が書き起こしを確認した 195 発話（46 方言小区画，95 話者）です．合成は乱数シード 1〜5 の 5 回行いました．
 - **明瞭性**：
   - CER：Parakeet TDT-CTC 0.6B（ja）の認識結果と，人手で確認した書き起こしとの文字誤り率です．
@@ -27,9 +27,9 @@
   - 方言小区画は，方言大区画を既知として，その中の方言小区画から選ばせました．評価は 149 発話で，チャンス水準は 21.6% です．
   - 識別器の詳細は [supplementary/dialect_classifier/](../supplementary/dialect_classifier/) にあります．
 
-## 提案とベースの差
+## 代表とベースの差
 
-提案 − ベースの差と 95% 区間です．
+代表 − ベースの差と 95% 区間です．
 
 | 指標 | 差 [95% 区間] |
 |---|---|
@@ -49,22 +49,22 @@
 
 ![方言小区画ごとの Kana-CER：原音声と合成音声の比較（左）と学習音声時間との関係（右）](figures/kana_cer_original_vs_synth.png)
 
-提案の合成音声の Kana-CER を方言小区画ごとに示します（46 方言小区画，5 シード）．左は原音声（横軸）と合成音声（縦軸）の Kana-CER で，破線は y = x です．右は学習音声時間（対数軸）と Kana-CER の差（合成音声 − 原音声）で，明確な相関はみられませんでした．評価発話が 5 発話の区画（33）と 1〜3 発話の区画（13）を記号で分けています．順位相関の 95% 区間は，方言小区画を単位とする bootstrap（2,000 回）で求めました．
+代表の合成音声の Kana-CER を方言小区画ごとに示します（46 方言小区画，5 シード）．左は原音声（横軸）と合成音声（縦軸）の Kana-CER で，破線は y = x です．右は学習音声時間（対数軸）と Kana-CER の差（合成音声 − 原音声）で，明確な相関はみられませんでした．評価発話が 5 発話の区画（33）と 1〜3 発話の区画（13）を記号で分けています．順位相関の 95% 区間は，方言小区画を単位とする bootstrap（2,000 回）で求めました．
 
 [PDF](figures/kana_cer_original_vs_synth.pdf) ・ CSV：[kana_cer_by_subzone.csv](tables/kana_cer_by_subzone.csv)，[kana_cer_spearman.csv](tables/kana_cer_spearman.csv)
 
 ## 方言大区画の混同行列
 
-![方言大区画の混同行列：各マスの 3 列は左から原音声・ベース・提案](figures/confusion_zone_test178.png)
+![方言大区画の混同行列：各マスの 3 列は左から原音声・ベース・代表](figures/confusion_zone_test178.png)
 
-原音声・ベース・提案を方言識別器で識別した結果です（178 発話，合成音声は 5 シードの合計）．各マスの 3 列は左から原音声・ベース・提案です．行は正解の区画，列は予測の区画で，値は正解の区画ごとの予測割合です．括弧内は評価発話数，斜線は評価発話がない区画です．西関東は，学習音声時間が最も長いにもかかわらず，提案でもほとんど識別されませんでした．
+原音声・ベース・代表を方言識別器で識別した結果です（178 発話，合成音声は 5 シードの合計）．各マスの 3 列は左から原音声・ベース・代表です．行は正解の区画，列は予測の区画で，値は正解の区画ごとの予測割合です．括弧内は評価発話数，斜線は評価発話がない区画です．西関東は，学習音声時間が最も長いにもかかわらず，代表でもほとんど識別されませんでした．
 
-[PDF](figures/confusion_zone_test178.pdf) ・ CSV：[original](tables/confusion_zone_test178_original.csv)，[base](tables/confusion_zone_test178_base.csv)，[proposed](tables/confusion_zone_test178_proposed.csv)，[dialect_identification_ba.csv](tables/dialect_identification_ba.csv)，[regional_results_by_zone.csv](tables/regional_results_by_zone.csv)
+[PDF](figures/confusion_zone_test178.pdf) ・ CSV：[original](tables/confusion_zone_test178_original.csv)，[base](tables/confusion_zone_test178_base.csv)，[representative](tables/confusion_zone_test178_representative.csv)，[dialect_identification_ba.csv](tables/dialect_identification_ba.csv)，[regional_results_by_zone.csv](tables/regional_results_by_zone.csv)
 
 ## 学習過程と標準語の読み上げ文
 
 - **学習過程**：学習が進むにつれて，teacher forcing での付与ラベル 1 位率（148 候補，Dev 223 発話）は 1.8% から 81.6% に上がりました（[training_progress.csv](tables/training_progress.csv)）．
-- **標準語の読み上げ文**：JVS の 10 文では，提案はベースより CER・UTMOS が悪化しました（[standard_japanese.csv](tables/standard_japanese.csv)）．原音声は JVS 100 話者 × 10 文，合成音声は Test の 95 話者 × 10 文です．
+- **標準語の読み上げ文**：JVS の 10 文では，代表はベースより CER・UTMOS が悪化しました（[standard_japanese.csv](tables/standard_japanese.csv)）．原音声は JVS 100 話者 × 10 文，合成音声は Test の 95 話者 × 10 文です．
 
 `training_progress.csv` の主な列：
 
@@ -86,12 +86,12 @@
 |---|---|
 | [objective_eval.csv](tables/objective_eval.csv) | 客観評価（論文の表 4 に相当）．CER・Kana-CER・UTMOS（マクロ平均と 95% 区間，マイクロ平均，シード間の最小・最大），方言大区画・方言小区画の BA，原音声との話者類似度（`spk`），F0 の相関・RMSE（`f0_rmse_flat` は平坦な F0 を除いた値） |
 | [objective_eval_paired_diff.csv](tables/objective_eval_paired_diff.csv) | 系どうしの差と 95% 区間（`a` − `b`）．区間の単位は `bootstrap` 列に書いてあります． |
-| [objective_eval_by_subzone.csv](tables/objective_eval_by_subzone.csv) | 方言小区画ごとの CER・Kana-CER・UTMOS（列名の `__` の後ろが系．natural＝原音声，official_noref＝ベース，lora_s0135843_llm_noref＝提案） |
+| [objective_eval_by_subzone.csv](tables/objective_eval_by_subzone.csv) | 方言小区画ごとの CER・Kana-CER・UTMOS（列名の `__` の後ろが系．natural＝原音声，official_noref＝ベース，lora_s0135843_llm_noref＝代表） |
 | [kana_cer_by_subzone.csv](tables/kana_cer_by_subzone.csv) | Kana-CER の図の元データ（方言小区画ごとの学習音声時間，原音声と合成音声の Kana-CER [%]，Kana-CER の差 [pt]，合成音声のシード間の最小・最大） |
 | [kana_cer_spearman.csv](tables/kana_cer_spearman.csv) | 学習音声時間と Kana-CER の順位相関，および原音声と合成音声の Kana-CER の順位相関（46 区画と，評価発話が 5 発話の 33 区画） |
 | [regional_results_by_zone.csv](tables/regional_results_by_zone.csv) | 方言大区画ごとの学習音声時間・評価発話数・正識別数（論文の表 6 に相当）．合成音声の正識別数と再現率は 5 シードの平均です． |
 | [dialect_identification_ba.csv](tables/dialect_identification_ba.csv) | 方言大区画・方言小区画の BA．シードごとの値と，系どうしの差を含みます． |
-| `confusion_zone_test178_{original,base,proposed}.csv` | 混同行列の件数（行は正解，列は予測）．合成音声は 5 シードの合計です． |
+| `confusion_zone_test178_{original,base,representative}.csv` | 混同行列の件数（行は正解，列は予測）．合成音声は 5 シードの合計です． |
 | [training_progress.csv](tables/training_progress.csv) | 学習の各段階の評価（論文の表 5 に相当） |
 | [standard_japanese.csv](tables/standard_japanese.csv) | 標準語の読み上げ文の評価と，方言の値との比較 |
 | [kana_cer_original_vs_synth.pdf](figures/kana_cer_original_vs_synth.pdf)・[.png](figures/kana_cer_original_vs_synth.png) | 方言小区画別の Kana-CER の図 |
