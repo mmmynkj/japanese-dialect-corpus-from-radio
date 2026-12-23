@@ -1,0 +1,55 @@
+analysis,unit,x,y,covariates,n,rho,ci_lo,ci_hi,n_clusters,cluster_ci_lo,cluster_ci_hi
+1 最大話者占有率 × 感度,発話,o_max_speaker_share,sens_cto_minus_ato,,195,0.39721,0.27109,0.51609,118,0.2566,0.5243
+1 最大話者占有率 × 感度,変更先の方言小区画,o_max_speaker_share,sens_cto_minus_ato,,118,0.42447,0.25645,0.56799,,,
+2 最大話者占有率 × dp,発話,o_max_speaker_share,dp,,178,0.0599,-0.08741,0.20236,114,-0.10433,0.22279
+2 最大話者占有率 × dp,変更先の方言小区画,o_max_speaker_share,dp,,114,0.07633,-0.11315,0.26449,,,
+2 最大話者占有率 × success_o,発話,o_max_speaker_share,success_o,,178,0.19308,0.06038,0.3222,114,0.0366,0.33058
+2 最大話者占有率 × success_o,変更先の方言小区画,o_max_speaker_share,success_o,,114,0.14861,-0.0327,0.32326,,,
+3 最大話者占有率 × Δcos,発話,o_max_speaker_share,dcos,,195,0.41994,0.2939,0.52495,118,0.30689,0.53092
+3 最大話者占有率 × Δcos,変更先の方言小区画,o_max_speaker_share,dcos,,118,0.49759,0.34406,0.62104,,,
+4 最大話者占有率 × sens_cto_minus_ato（学習時間を除く）,発話,o_max_speaker_share,sens_cto_minus_ato,log10 学習音声時間,195,0.2445,0.10673,0.37899,118,0.09472,0.38343
+4 最大話者占有率 × sens_cto_minus_ato（学習時間を除く）,変更先の方言小区画,o_max_speaker_share,sens_cto_minus_ato,log10 学習音声時間,118,0.25201,0.08781,0.40969,,,
+4 最大話者占有率 × dp（学習時間を除く）,発話,o_max_speaker_share,dp,log10 学習音声時間,178,0.11632,-0.03528,0.26012,114,-0.05144,0.27977
+4 最大話者占有率 × dp（学習時間を除く）,変更先の方言小区画,o_max_speaker_share,dp,log10 学習音声時間,114,0.18571,-0.01132,0.36889,,,
+4 最大話者占有率 × success_o（学習時間を除く）,発話,o_max_speaker_share,success_o,log10 学習音声時間,178,0.20894,0.06318,0.35775,114,0.02299,0.3694
+4 最大話者占有率 × success_o（学習時間を除く）,変更先の方言小区画,o_max_speaker_share,success_o,log10 学習音声時間,114,0.2525,0.06172,0.43147,,,
+4 最大話者占有率 × dcos（学習時間を除く）,発話,o_max_speaker_share,dcos,log10 学習音声時間,195,0.30537,0.15944,0.44228,118,0.16076,0.4427
+4 最大話者占有率 × dcos（学習時間を除く）,変更先の方言小区画,o_max_speaker_share,dcos,log10 学習音声時間,118,0.38166,0.1975,0.53509,,,
+4b 最大話者占有率 × dp（学習時間・識別器の原音声再現率を除く）,発話,o_max_speaker_share,dp,log10 学習音声時間＋O の方言大区画の原音声再現率,160,0.10866,-0.04939,0.26463,101,-0.06189,0.27754
+4b 最大話者占有率 × dp（学習時間・識別器の原音声再現率を除く）,変更先の方言小区画,o_max_speaker_share,dp,log10 学習音声時間＋O の方言大区画の原音声再現率,101,0.14127,-0.063,0.34223,,,
+4b 最大話者占有率 × success_o（学習時間・識別器の原音声再現率を除く）,発話,o_max_speaker_share,success_o,log10 学習音声時間＋O の方言大区画の原音声再現率,160,0.18419,0.01101,0.33988,101,-0.00436,0.3637
+4b 最大話者占有率 × success_o（学習時間・識別器の原音声再現率を除く）,変更先の方言小区画,o_max_speaker_share,success_o,log10 学習音声時間＋O の方言大区画の原音声再現率,101,0.21701,0.01395,0.40422,,,
+参考 o_effective_speakers × sens_cto_minus_ato,発話,o_effective_speakers,sens_cto_minus_ato,,195,-0.4009,-0.51748,-0.27675,118,-0.5261,-0.26101
+参考 o_effective_speakers × sens_cto_minus_ato,変更先の方言小区画,o_effective_speakers,sens_cto_minus_ato,,118,-0.43066,-0.57339,-0.25763,,,
+参考 o_effective_speakers × dp,発話,o_effective_speakers,dp,,178,-0.06446,-0.20805,0.08012,114,-0.22484,0.0952
+参考 o_effective_speakers × dp,変更先の方言小区画,o_effective_speakers,dp,,114,-0.08498,-0.27549,0.10486,,,
+参考 o_effective_speakers × success_o,発話,o_effective_speakers,success_o,,178,-0.19407,-0.32145,-0.05841,114,-0.33116,-0.0402
+参考 o_effective_speakers × success_o,変更先の方言小区画,o_effective_speakers,success_o,,114,-0.14774,-0.32117,0.03468,,,
+参考 o_effective_speakers × dcos,発話,o_effective_speakers,dcos,,195,-0.41798,-0.52031,-0.29375,118,-0.52764,-0.30268
+参考 o_effective_speakers × dcos,変更先の方言小区画,o_effective_speakers,dcos,,118,-0.49079,-0.61416,-0.3363,,,
+参考 o_train_hours × sens_cto_minus_ato,発話,o_train_hours,sens_cto_minus_ato,,195,-0.32419,-0.45121,-0.18754,118,-0.46406,-0.17749
+参考 o_train_hours × sens_cto_minus_ato,変更先の方言小区画,o_train_hours,sens_cto_minus_ato,,118,-0.35491,-0.51029,-0.16752,,,
+参考 o_train_hours × dp,発話,o_train_hours,dp,,178,0.0143,-0.12931,0.16187,114,-0.13546,0.16935
+参考 o_train_hours × dp,変更先の方言小区画,o_train_hours,dp,,114,0.04901,-0.13666,0.22856,,,
+参考 o_train_hours × success_o,発話,o_train_hours,success_o,,178,-0.08295,-0.21233,0.05286,114,-0.22672,0.06019
+参考 o_train_hours × success_o,変更先の方言小区画,o_train_hours,success_o,,114,0.00978,-0.16331,0.19024,,,
+参考 o_train_hours × dcos,発話,o_train_hours,dcos,,195,-0.30434,-0.4193,-0.1748,118,-0.42457,-0.17583
+参考 o_train_hours × dcos,変更先の方言小区画,o_train_hours,dcos,,118,-0.35172,-0.50029,-0.18031,,,
+6 最大話者占有率 × dp（感度を除く）,発話,o_max_speaker_share,dp,感度 C_TO − A_TO,178,-0.01997,-0.16342,0.12125,114,-0.18996,0.14078
+6 最大話者占有率 × dp（感度を除く）,変更先の方言小区画,o_max_speaker_share,dp,感度 C_TO − A_TO,114,-0.00351,-0.19638,0.19254,,,
+6 最大話者占有率 × dp（感度・学習時間を除く）,発話,o_max_speaker_share,dp,感度＋log10 学習音声時間,178,0.07433,-0.07555,0.21811,114,-0.09996,0.24076
+6 最大話者占有率 × dp（感度・学習時間を除く）,変更先の方言小区画,o_max_speaker_share,dp,感度＋log10 学習音声時間,114,0.14133,-0.06532,0.32284,,,
+6 最大話者占有率 × success_o（感度を除く）,発話,o_max_speaker_share,success_o,感度 C_TO − A_TO,178,0.10308,-0.02411,0.23089,114,-0.04779,0.23896
+6 最大話者占有率 × success_o（感度を除く）,変更先の方言小区画,o_max_speaker_share,success_o,感度 C_TO − A_TO,114,0.00581,-0.18131,0.18419,,,
+6 最大話者占有率 × success_o（感度・学習時間を除く）,発話,o_max_speaker_share,success_o,感度＋log10 学習音声時間,178,0.16587,0.01868,0.32415,114,-0.01792,0.33101
+6 最大話者占有率 × success_o（感度・学習時間を除く）,変更先の方言小区画,o_max_speaker_share,success_o,感度＋log10 学習音声時間,114,0.18417,-0.02531,0.38518,,,
+6 最大話者占有率 × dcos（感度を除く）,発話,o_max_speaker_share,dcos,感度 C_TO − A_TO,195,0.36982,0.23946,0.48487,118,0.23847,0.49477
+6 最大話者占有率 × dcos（感度を除く）,変更先の方言小区画,o_max_speaker_share,dcos,感度 C_TO − A_TO,118,0.45709,0.27813,0.60032,,,
+6 最大話者占有率 × dcos（感度・学習時間を除く）,発話,o_max_speaker_share,dcos,感度＋log10 学習音声時間,195,0.28246,0.13227,0.42145,118,0.13101,0.42758
+6 最大話者占有率 × dcos（感度・学習時間を除く）,変更先の方言小区画,o_max_speaker_share,dcos,感度＋log10 学習音声時間,118,0.3679,0.1709,0.52653,,,
+参考 感度 × dp,発話,sens_cto_minus_ato,dp,,178,0.21129,0.06572,0.34876,114,0.07573,0.353
+参考 感度 × dp,変更先の方言小区画,sens_cto_minus_ato,dp,,114,0.19212,0.00626,0.37234,,,
+参考 感度 × success_o,発話,sens_cto_minus_ato,success_o,,178,0.27324,0.12991,0.41068,114,0.1178,0.41342
+参考 感度 × success_o,変更先の方言小区画,sens_cto_minus_ato,success_o,,114,0.34731,0.16263,0.50997,,,
+参考 感度 × dcos,発話,sens_cto_minus_ato,dcos,,195,0.22463,0.08189,0.36415,118,0.07274,0.36791
+参考 感度 × dcos,変更先の方言小区画,sens_cto_minus_ato,dcos,,118,0.22142,0.04035,0.39177,,,
